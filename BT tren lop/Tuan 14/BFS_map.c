@@ -1,7 +1,7 @@
 #include <stdio.h>
 
-int N = 11;
-int M = 13;
+const int N = 11;
+const int M = 13;
 
 char ten[N][20] = {
     "Hà Nội", "Hải Dương", "Phủ Lý", "Hòa Bình", "Sơn Tây",
