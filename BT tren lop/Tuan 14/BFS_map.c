@@ -51,3 +51,49 @@ void bfsMaTran(int batDau)
         }
     }
 }
+
+void bfsDanhSach(int batDau)
+{
+    int daTham[N] = {0};
+    int hangDoi[N];
+    int dau = 0, cuoi = 0;
+    int u, v, i;
+    hangDoi[cuoi] = batDau;
+    cuoi++;
+    daTham[batDau] = 1;
+    while (dau < cuoi) {
+        u = hangDoi[dau];
+        dau++;
+        printf("%s\n", ten[u]);
+        for (i = 0; i < soDinhKe[u]; i++) {
+            v = danhSach[u][i];
+            if (daTham[v] == 0) {
+                daTham[v] = 1;
+                hangDoi[cuoi] = v;
+                cuoi++;
+            }
+        }
+    }
+}
+
+int main(void)
+{
+    int i, u, v;
+
+    for (i = 0; i < M; i++) {
+        u = canh[i][0];
+        v = canh[i][1];
+        maTran[u][v] = 1;
+        maTran[v][u] = 1;
+
+        danhSach[u][soDinhKe[u]] = v;
+        soDinhKe[u]++;
+        danhSach[v][soDinhKe[v]] = u;
+        soDinhKe[v]++;
+    }
+    printf("BFS bang ma tran ke:\n");
+    bfsMaTran(0);
+    printf("\nBFS bang danh sach ke:\n");
+    bfsDanhSach(0);
+    return 0;
+}
