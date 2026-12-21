@@ -29,3 +29,25 @@ int maTran[N][N] = {0};
 int danhSach[N][N] = {0};
 int soDinhKe[N] = {0};
 
+void bfsMaTran(int batDau)
+{
+    int daTham[N] = {0};
+    int hangDoi[N];
+    int dau = 0, cuoi = 0;
+    int u, v;
+    hangDoi[cuoi] = batDau;
+    cuoi++;
+    daTham[batDau] = 1;
+    while (dau < cuoi) {
+        u = hangDoi[dau];
+        dau++;
+        printf("%s\n", ten[u]);
+        for (v = 0; v < N; v++) {
+            if (maTran[u][v] == 1 && daTham[v] == 0) {
+                daTham[v] = 1; 
+                hangDoi[cuoi] = v;
+                cuoi++;
+            }
+        }
+    }
+}
